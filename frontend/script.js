@@ -9,7 +9,7 @@ const html = document.documentElement;
 const themeButton = document.getElementById("theme_button");
 const themeIcon = document.getElementById("theme_icon");
 
-// ---------------- Mobile Tabs ----------------
+//mobile tabs
 function setActiveTab(activeTab, inactiveTab) {
   // Active tab
   activeTab.classList.add(
@@ -33,8 +33,7 @@ function setActiveTab(activeTab, inactiveTab) {
     "font-semibold"
   );
 }
-
-// ---------------- Mobile Tabs ----------------
+//mobile tabs
 
 if (window.innerWidth < 1024) {
   sidebar.classList.remove("hidden");
@@ -61,9 +60,9 @@ chatTab.addEventListener("click", () => {
   setActiveTab(chatTab, sourcesTab);
 });
 
-// ---------------- Theme Toggle ----------------
+//theme toggle
 
-// Page starts in dark mode because <html> has class="dark"
+//page start in dark mode
 let darkMode = html.classList.contains("dark");
 
 themeButton.addEventListener("click", () => {
