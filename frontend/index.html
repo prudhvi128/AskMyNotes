@@ -1,134 +1,155 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AskMyNotes</title>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>AskMyNotes</title>
+
+        <script src="https://unpkg.com/lucide@latest"></script>
+        <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+        <script>tailwind.config = {
+                darkMode: "class",
+            };</script>
+    </head>
 </head>
-<body class="h-screen flex flex-col bg-gradient-to-br
-from-[#0B1220]
-via-[#111827]
-to-[#1E293B] text-white">
-    <header class="flex flex-row items-center p-4 justify-between bg-white/5 border-b border-white/10 backdrop-blur-xl h-20">
-        <div class=" flex items-center">
-            <button class="bg-transparent border-none outline-none p-2 mr-4 cursor-pointer transition-all duration-200 hover:-translate-y-1">
-                <i data-lucide="menu" class="w-8 h-8"></i>
-            </button>
-            <img src="../logos/logo.png" alt="Logo" class="h-14">
+
+<body id="body"
+    class="h-screen flex flex-col bg-gradient-to-br from-gray-100 via-white to-gray-100 text-gray-900 dark:from-[#0B1220] dark:via-[#111827] dark:to-[#1E293B] dark:text-white">
+    <header id="header"
+        class="flex flex-row items-center justify-between p-4 h-20 bg-white border-b border-gray-300 dark:bg-white/5 dark:border-white/10 backdrop-blur-xl">
+        <div class="flex items-center">
+            <img src="../logos/logo.png" alt="Logo" class="h-14" />
             <h1 class="font-bold text-2xl">AskMyNotes</h1>
         </div>
 
         <div class="flex items-center gap-2">
-            <button class="p-2 rounded-lg hover:bg-white/10 transition-all duration-200 hover:-translate-y-1">
-                <i data-lucide="sun-moon" class="w-8 h-8"></i>
+            <button id="theme_button"
+                class="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-white/10 transition-all duration-200 hover:-translate-y-1">
+                <i id="theme_icon" data-lucide="moon" class="w-8 h-8"></i>
             </button>
 
-            <button class="p-2 rounded-lg hover:bg-white/10 transition-all duration-200 hover:-translate-y-1">
+            <button class="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-white/10 transition-all duration-200 hover:-translate-y-1">
                 <i data-lucide="circle-user-round" class="w-8 h-8"></i>
             </button>
 
-            <button class="p-2 rounded-lg hover:bg-white/10 transition-all duration-200 hover:-translate-y-1">
-                <i data-lucide="bot" class="w-8 h-8 "></i>
+            <button class="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-white/10 transition-all duration-200 hover:-translate-y-1">
+                <i data-lucide="bot" class="w-8 h-8"></i>
             </button>
         </div>
     </header>
 
     <main class="flex-1 p-5 overflow-y-auto">
-        <div class="lg:hidden flex border-b border-white/10 mb-4">
-            <button id="sources-tab" class="flex-1 py-3 text-center font-medium text-white border-b-2 border-indigo-500">
+        <div class="lg:hidden flex border-b border-gray-300 dark:border-white/10 mb-4">
+            <button id="sources-tab"
+                class="flex-1 py-3 text-center font-medium text-gray-900 border-b-2 border-indigo-500 dark:text-white transition-all duration-200 ease-out hover:scale-[1.02]">
                 Sources
             </button>
-            <button id="chat-tab" class="flex-1 py-3 text-center text-white/60 border-b-2 border-transparent">
+
+            <button id="chat-tab"
+                class="flex-1 py-3 text-center dark:text-white text-gray-900 border-b-2 border-transparent transition-all duration-200 ease-out hover:scale-[1.02]">
                 Chat
             </button>
         </div>
         <div id="workspace" class="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-5 h-full">
-            <aside id="sidebar" class="hidden lg:flex flex-col rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl p-6">
+            <aside id="sidebar"
+                class="hidden lg:flex flex-col rounded-3xl bg-white border border-gray-300 dark:bg-white/5 dark:border-white/10 backdrop-blur-xl p-6">
                 <div>
                     <h2 class="text-lg font-semibold">Sources</h2>
                 </div>
-                <input type="file" id="pdf-input" accept=".pdf" class="hidden">
-                <label for="pdf-input" class="border-2 block border-dashed border-white/15 rounded-2xl p-8 text-center cursor-pointer transition-all duration-200 hover:border-indigo-400 hover:bg-white/5">
+                <input type="file" id="pdf-input" accept=".pdf" class="hidden" />
+                <label id="upload-box" for="pdf-input"
+                    class="border-2 block border-dashed dark:border-white/15 border-gray-300 rounded-2xl p-8 text-center cursor-pointer transition-all duration-200 hover:border-indigo-400 hover:bg-white/5">
                     <i data-lucide="upload" class="w-10 h-10 mx-auto mb-4"></i>
-                    <h3 class="text-lg font-semibold">
-                        Upload your notes
-                    </h3>
-                    <p class="text-sm text-white/50">
+                    <h3 class="text-lg font-semibold">Upload your notes</h3>
+                    <p id="para" class="text-sm text-gray-900 dark:text-white/50">
                         Drag & drop a PDF or click to browse.
                     </p>
                 </label>
                 <div class="border-t border-white/10 my-6"></div>
                 <div class="flex items-center justify-between mb-4">
-                    <h3 class="font-medium">
-                        Your Files
-                    </h3>
-                    <span class="text-sm text-white/50">
-                        0 files
-                    </span>
+                    <h3 class="font-medium">Your Files</h3>
+                    <span class="text-sm text-gray-900 dark:text-white/50"> 0 files </span>
                 </div>
                 <div class="flex-1 overflow-y-auto">
-                    <div class="text-center text-white/50 mt-10">
-                    
-                        <i data-lucide="file-text" class="w-10 h-10 mx-auto mb-3">
-                        </i>
-                    
+                    <div class="text-center text-gray-900 dark:text-white/50 mt-10">
+                        <i data-lucide="file-text" class="w-10 h-10 mx-auto mb-3"> </i>
+
                         <p>No PDFs uploaded</p>
                         <p>Upload a PDF to start chatting.</p>
                     </div>
                 </div>
             </aside>
 
-            <section id="chat-section" class="flex flex-col rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl p-6">
+            <section id="chat-section"
+                class="flex flex-col rounded-3xl bg-white border border-gray-300 dark:bg-white/5 dark:border-white/10 backdrop-blur-xl p-6">
                 <div class="flex-1 flex flex-col items-center pt-6 lg:pt-10">
-                    <div class="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-4">
-                        <img src="../logos/logo.png" alt="AskMyNotes Logo" class="h-10 w-auto">
+                    <div
+                        class="w-16 h-16 rounded-full bg-gray-100 dark:bg-white/5 border border-white/10 flex items-center justify-center mb-4">
+                        <img src="../logos/logo.png" alt="AskMyNotes Logo" class="h-10 w-auto" />
                     </div>
                     <h2 class="text-2xl font-bold mt-2 text-center">
                         Welcome to AskMyNotes
                     </h2>
-                    <p class="text-white/60 text-center max-w-md mt-3 leading-7">
+                    <p class=" text-gray-500 dark:text-white/60 text-center max-w-md mt-3 leading-7">
                         Upload your PDF notes and ask questions, generate summaries,
                         explain difficult topics, and study smarter with AI.
                     </p>
 
                     <div class="mt-4">
-                    <h3 class="text-sm text-white/60 text-center mb-4">
-                        Suggested Prompts
-                    </h3>
-                    <div class="grid grid-cols-2 mx-auto w-full gap-3 max-w-xl">
-                        <button class=" w-full px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-indigo-400 transition-all duration-200 text-left">
-                            <i data-lucide="file-text" class="w-4 h-4"></i> Summarize My Notes
-                        </button>
-                         <button class="w-full px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-indigo-400 transition-all duration-200 text-left">
-                            <i data-lucide="book-open" class="w-4 h-4"></i>Generate revision notes
-                        </button>
-                         <button class="w-full px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-indigo-400 transition-all duration-200 text-left">
-                            <i data-lucide="help-circle" class="w-4 h-4"></i>Create quiz questions
-                        </button>
-                         <button class="w-full px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-indigo-400 transition-all duration-200 text-left">
-                            <i data-lucide="lightbulb" class="w-4 h-4"></i>Explain difficult concepts
-                        </button>
-                    </div>
-                </div>
+                        <h3 class="text-sm text-gray-900 dark:text-white/60 text-center mb-4">
+                            Suggested Prompts
+                        </h3>
+                        <div class="grid grid-cols-2 mx-auto w-full gap-3 max-w-xl">
+                            <button
+                                class="prompt-btn w-full px-4 py-2 rounded-xl bg-gray-100 text-gray-900 border border-gray-300 hover:bg-gray-200 hover:border-indigo-400 dark:bg-white/5 dark:text-white dark:border-white/10 dark:hover:bg-white/10 transition-all duration-200 text-left">
+                                <i data-lucide="file-text"
+                                    class="inline-block w-4 h-4 text-gray-700 dark:text-white mr-2"></i>
+                                Summarize My Notes
+                            </button>
 
-                </div>
-                <div class="border border-white/10 bg-white/5 rounded-2xl py-2 px-3">
-                    <div class="flex items-center gap-3">
-                        <input type="text" placeholder="Ask anything about your notes..." class="flex-1 h-10 bg-transparent outline-none placeholder:text-white/40">
-                        <button class="w-10 h-10 rounded-xl bg-indigo-600 hover:bg-indigo-500 transition-all duration-200 flex items-center justify-center">
-                        <i data-lucide="send" class="w-5 h-5"></i>
-                         </button>
+                            <button
+                                class="prompt-btn w-full px-4 py-2 rounded-xl bg-gray-100 text-gray-900 border border-gray-300 hover:bg-gray-200 hover:border-indigo-400 dark:bg-white/5 dark:text-white dark:border-white/10 dark:hover:bg-white/10 transition-all duration-200 text-left">
+                                <i data-lucide="book-open"
+                                    class="inline-block w-4 h-4 text-gray-700 dark:text-white mr-2"></i>
+                                Generate revision notes
+                            </button>
+
+                            <button
+                                class="prompt-btn w-full px-4 py-2 rounded-xl bg-gray-100 text-gray-900 border border-gray-300 hover:bg-gray-200 hover:border-indigo-400 dark:bg-white/5 dark:text-white dark:border-white/10 dark:hover:bg-white/10 transition-all duration-200 text-left">
+                                <i data-lucide="help-circle"
+                                    class="inline-block w-4 h-4 text-gray-700 dark:text-white mr-2"></i>
+                                Create quiz questions
+                            </button>
+
+                            <button
+                                class="prompt-btn w-full px-4 py-2 rounded-xl bg-gray-100 text-gray-900 border border-gray-300 hover:bg-gray-200 hover:border-indigo-400 dark:bg-white/5 dark:text-white dark:border-white/10 dark:hover:bg-white/10 transition-all duration-200 text-left">
+                                <i data-lucide="lightbulb"
+                                    class="inline-block w-4 h-4 text-gray-700 dark:text-white mr-2"></i>
+                                Explain difficult concepts
+                            </button>
+                        </div>
                     </div>
-                    
+                </div>
+                <div id="input"
+                    class="bg-gray-100 border border-gray-300 dark:border-white/10 dark:bg-white/5 rounded-2xl py-2 px-3">
+                    <div class="flex items-center gap-3">
+                        <input type="text" placeholder="Ask anything about your notes..."
+                            class="flex-1 h-10 bg-transparent outline-none placeholder:text-gray-500 dark:placeholder:text-white/40" />
+                        <button class="w-10 h-10 rounded-full bg-indigo-600 hover:bg-indigo-700 transition flex items-center justify-center">
+                            <i data-lucide="send" class="w-5 h-5 text-white"></i>
+                        </button>
+                    </div>
                 </div>
             </section>
         </div>
     </main>
     <script>
-    lucide.createIcons();
+        lucide.createIcons();
     </script>
     <script src="script.js"></script>
 </body>
+
 </html>
